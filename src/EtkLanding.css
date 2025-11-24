@@ -1,0 +1,377 @@
+:root {
+  --etk-bg: #f8fafc; /* fondo general claro */
+  --etk-bg-alt: #f1f5f9; /* secciones alternas */
+  --etk-card-bg: #ffffff; /* tarjetas claras */
+  --etk-primary: #2563eb; /* azul primario */
+  --etk-primary-soft: rgba(37, 99, 235, 0.12);
+  --etk-text: #0f172a; /* texto oscuro */
+  --etk-muted: #475569; /* texto secundario */
+  --etk-border: #e6edf3; /* bordes suaves */
+  --etk-radius-lg: 18px;
+  --etk-radius-md: 12px;
+  --etk-transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: var(--etk-bg);
+  color: var(--etk-text);
+  justify-content: center;
+}
+
+/* Layout base */
+
+.etk-root {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #ffffff 0, #f8fafc 60%, #f1f5f9 100%);
+  color: var(--etk-text);
+}
+
+.etk-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Navbar */
+
+.etk-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(14, 22, 34, 0.06);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+.etk-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.etk-logo {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--etk-primary-soft);
+  background: linear-gradient(135deg, #e6f0ff, #ffffff);
+  color: var(--etk-primary);
+}
+
+.etk-nav-links {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.etk-nav-links a {
+  color: var(--etk-muted);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--etk-transition), border-color var(--etk-transition);
+}
+
+.etk-nav-links a:hover {
+  color: var(--etk-text);
+  border-color: var(--etk-primary);
+}
+
+/* Hero */
+
+.etk-hero {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.etk-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.etk-hero-text h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.etk-hero-text p {
+  color: var(--etk-muted);
+  font-size: 1rem;
+  max-width: 34rem;
+}
+
+.etk-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Botones */
+
+.etk-btn {
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background var(--etk-transition), color var(--etk-transition),
+    border-color var(--etk-transition), transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.etk-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  color: white;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+}
+
+.etk-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+}
+
+.etk-btn-outline {
+  background: transparent;
+  color: var(--etk-text);
+  border-color: var(--etk-border);
+}
+
+.etk-btn-outline:hover {
+  border-color: var(--etk-primary);
+  color: var(--etk-text);
+}
+
+/* Hero card */
+
+.etk-hero-card {
+  background: var(--etk-card-bg);
+  border-radius: var(--etk-radius-lg);
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--etk-border);
+  box-shadow: 0 10px 30px rgba(14, 22, 34, 0.04);
+  font-size: 0.9rem;
+  color: var(--etk-text);
+}
+
+.etk-hero-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.etk-hero-card p {
+  color: var(--etk-muted);
+  margin-bottom: 0.75rem;
+}
+
+.etk-hero-card ul {
+  padding-left: 1.1rem;
+  margin: 0.25rem 0 0;
+  color: var(--etk-muted);
+}
+
+/* Secciones */
+
+.etk-section {
+  padding: 3.5rem 0;
+}
+
+.etk-section-alt {
+  background: var(--etk-bg-alt);
+}
+
+.etk-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.etk-section-lead {
+  color: var(--etk-muted);
+  max-width: 40rem;
+  font-size: 0.96rem;
+  margin-bottom: 2rem;
+}
+
+/* Grid helpers */
+
+.etk-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.etk-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+/* Cards */
+
+.etk-card {
+  background: var(--etk-card-bg);
+  border-radius: var(--etk-radius-md);
+  border: 1px solid var(--etk-border);
+  padding: 1.25rem 1.3rem;
+  font-size: 0.9rem;
+  color: var(--etk-text);
+}
+
+.etk-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.etk-card p {
+  color: var(--etk-muted);
+}
+
+/* Listas */
+
+.etk-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--etk-muted);
+}
+
+.etk-list li + li {
+  margin-top: 0.2rem;
+}
+
+/* Steps */
+
+.etk-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.etk-step {
+  position: relative;
+  padding: 1.2rem 1.1rem 1.1rem;
+  border-radius: var(--etk-radius-md);
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  border: 1px solid var(--etk-border);
+  font-size: 0.9rem;
+  color: var(--etk-text);
+}
+
+.etk-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--etk-primary-soft);
+  color: var(--etk-primary);
+  margin-bottom: 0.6rem;
+}
+
+.etk-step h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.etk-step p {
+  color: var(--etk-muted);
+  margin: 0;
+}
+
+/* Nota */
+
+.etk-note {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--etk-muted);
+  border-left: 2px solid var(--etk-primary-soft);
+  padding-left: 0.7rem;
+}
+
+/* CTA */
+
+.etk-cta {
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  border-top: 1px solid var(--etk-border);
+}
+
+.etk-cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.etk-cta-inner p {
+  color: var(--etk-muted);
+}
+
+/* Footer */
+
+.etk-footer {
+  border-top: 1px solid var(--etk-border);
+  padding: 1.2rem 0 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--etk-muted);
+}
+
+/* Responsive */
+
+@media (max-width: 960px) {
+  .etk-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .etk-hero-card {
+    order: -1;
+  }
+  .etk-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .etk-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .etk-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .etk-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .etk-nav-links {
+    display: none; /* para simplificar en mobile, después se puede hacer un menú */
+  }
+}
+
+@media (max-width: 640px) {
+  .etk-steps {
+    grid-template-columns: 1fr;
+  }
+  .etk-hero-text h1 {
+    font-size: 2rem;
+  }
+}
